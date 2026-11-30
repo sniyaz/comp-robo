@@ -8,4 +8,4 @@ Dec 1
 Dec 2
 : **Control I**
   : [slides](#)
-: **Lab 10**{: .label .label-purple } Control I
+: **Lab 10**{: .label .label-purple } [Control I](./lab10)
