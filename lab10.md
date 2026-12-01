@@ -75,6 +75,9 @@ To compute a reference state that is some lookahead distance away, we recommend 
 > **HINT:** Remember that `pose` is `[x, y, heading]` and `path_xytv` has shape `(L, 4)` with columns `[x, y, theta, v]`, so the 2D positions are `pose[:2]` and `path_xytv[:, :2]`. Try computing the distances from the current state to all waypoints in one vectorized NumPy call — `np.argmin` will give you the index of the closest waypoint right away!
 {: .post-it }
 
+> **EDGE CASE (End of Path):** When the robot is near the goal $q_g$, its lookahead circle of radius $\ell$ may extend *past* the end of the path — meaning **no** remaining waypoint ahead of the closest state has distance greater than `distance_lookahead`. In that case, simply return the index of the final waypoint (`len(path_xytv) - 1`, which is already provided as the fallback return at the bottom of `get_reference_index`).
+{: .post-it }
+
 #### Testing Reference State Selection
 
 You can verify your implementation on the provided test suite by running:
@@ -128,7 +131,7 @@ Expect your code to pass **all** test cases in `test/controller.py` (including `
 Create a **new file** `control/writeup/lab10.md`. **List the names and Northeastern emails** of students in your lab group at the top, and answer the following questions:
 
 1. **Reference State Selection & Lookahead:** In Q1, why do we first find the closest waypoint on the path and only search *ahead* of it, rather than simply picking the waypoint on the entire path whose distance to the robot is closest to `distance_lookahead`? Additionally, what issues might arise if the lookahead distance $\ell$ is too small or too large?
-2. **Reference-Frame Error Representation:** In Q2, why do we transform the robot's position into the reference state's coordinate frame (producing along-track error $e_{\text{at}}$ and cross-track error $e_{\text{ct}}$) instead of just subtracting global coordinates $(x - x_{\text{ref}}, y - y_{\text{ref}})$? Why does a steering-only controller running at a fixed reference speed not directly control along-track error?
+2. **Reference-Frame Error Representation:** In Q2, why do we transform the robot's position into the reference state's Frenet coordinate frame (producing along-track error $e_{\text{at}}$ and cross-track error $e_{\text{ct}}$) instead of just subtracting global coordinates $(x - x_{\text{ref}}, y - y_{\text{ref}})$?
 
 ---
 
