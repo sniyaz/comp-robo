@@ -62,6 +62,9 @@ The reference paths being tracked by your controller have reference velocities, 
 
 The control vectors returned by `get_control` contain both velocity and steering angle. In Labs 10 and 11, the velocity is copied directly from the reference velocity, and the commanded steering angle will come from your PD (PID) control logic (which you will implement in Lab 11).
 
+> **NOTE:** Unlike in lecture (where discrete motion plans only contain $(x, y, \theta)$), the discrete paths passed to your controller (`path_xytv`) also include a velocity dimension $(x, y, \theta, v)$ that `ControlROS` adds to ramp speed up and down. Everything you learned in lecture still applies: Q1 only uses $(x, y)$, Q2 only uses $(x, y, \theta)$, and in Lab 11 your PD controller just copies $v$ directly into the output while computing the steering angle from the lecture control law.
+{: .post-it }
+
 ---
 
 ## Q1: Reference State Selection
@@ -86,7 +89,12 @@ python3 $(rospack find control)/test/controller.py
 ```
 *(or `python3 test/controller.py` from within the `control` directory)*
 
-Your code should pass all test cases starting with `test_get_reference_index` (`test_get_reference_index_on_path`, `test_get_reference_index_near_path`, and `test_get_reference_index_near_dense_path`).
+Your code should pass all three test cases starting with `test_get_reference_index` (`test_get_reference_index_on_path`, `test_get_reference_index_near_path`, and `test_get_reference_index_near_dense_path`).
+
+> ### 🛑 EXPECTED FAILING TEST AFTER Q1 🛑
+>
+> After finishing Q1, you **WILL still have 1 failing test** when running `test/controller.py`: `test_compute_position_in_frame` will fail with `NotImplementedError` because it tests **Q2** (`compute_position_in_frame`). If all three `test_get_reference_index_*` tests pass (3 of 4 total), you can move on to Q2.
+{: .post-it }
 
 ---
 
