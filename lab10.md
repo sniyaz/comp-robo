@@ -102,12 +102,11 @@ Your code should pass all three test cases starting with `test_get_reference_ind
 
 **Requirement:** Implement the `compute_position_in_frame` function in `src/control/controller.py` (marked `# BEGIN Lab 10, Q2` in the starter code).
 
-You may find the **Frenet Frame** slides from lecture (or the derivation below) useful. This function will be used by your PD (PID) controller (`PIDController.get_error` in `src/control/pid.py` is already implemented to call `compute_position_in_frame(pose, reference_xytv[:3])`): it transforms the robot's current position $(x, y)$ into the **Frenet frame** defined by the reference state $(x_{\text{ref}}, y_{\text{ref}}, \theta_{\text{ref}})$. Expressing the robot's position in this Frenet frame decomposes the 2D position error into the **longitudinal (along-track) error** $e_{\text{at}}$ and the **lateral (cross-track) error** $e_{\text{ct}}$, returned as a two-element NumPy array $[e_x, e_y]$.
+You may find the **Frenet Frame** slides from lecture (or the formula below) useful. This function will be used by your PD (PID) controller (`PIDController.get_error` in `src/control/pid.py` is already implemented to call `compute_position_in_frame(pose, reference_xytv[:3])`): it transforms the robot's current position $(x, y)$ into the **Frenet frame** defined by the reference state $(x_{\text{ref}}, y_{\text{ref}}, \theta_{\text{ref}})$. Because the origin of this Frenet frame is the reference state itself, **the robot's position in the Frenet frame IS the 2D position error**, decomposed into the **longitudinal (along-track) error** $e_{\text{at}}$ and the **lateral (cross-track) error** $e_{\text{ct}}$, returned as a two-element NumPy array $[e_x, e_y]$.
 
-<details markdown="1">
-<summary>Computing Position in a New Coordinate Frame (Frenet Frame)</summary>
+#### Computing Position in a New Coordinate Frame (Frenet Frame)
 
-Let $\mathbf{p} = (x, y)$ be the position that we want to express in a new coordinate frame $F$ defined by the state $(x_F, y_F, \theta_F)$. For our PD controller, $F$ is the **Frenet frame** at the reference state $(x_{\text{ref}}, y_{\text{ref}}, \theta_{\text{ref}})$. Then $\mathbf{p}$ expressed in frame $F$ is ${^F}\mathbf{p}$.
+Let $\mathbf{p} = (x, y)$ be the position that we want to express in a new coordinate frame $F$ defined by the state $(x_F, y_F, \theta_F)$. For our PD controller, $F$ is the **Frenet frame** at the reference state $(x_{\text{ref}}, y_{\text{ref}}, \theta_{\text{ref}})$, so ${^F}\mathbf{p}$ gives the position error $[e_{\text{at}}, e_{\text{ct}}]^\top$ directly:
 
 $$
 \begin{align}
@@ -116,8 +115,6 @@ $$
 &= \begin{bmatrix} \cos \theta_F & \sin \theta_F \\ -\sin \theta_F & \cos \theta_F \end{bmatrix} \left( \begin{bmatrix} x \\ y \end{bmatrix} - \begin{bmatrix} x_F \\ y_F \end{bmatrix} \right)
 \end{align}
 $$
-
-</details>
 
 > **NOTE:** Both inputs `p` and `frame` are 3-element vehicle states `[x, y, heading]`, while `compute_position_in_frame` returns only the **2-element** position vector `[e_x, e_y]` (shape `(2,)`, corresponding to the first two rows $e_{\text{at}}$ and $e_{\text{ct}}$ of the Frenet frame error equation from lecture). Heading error $\theta_e$ is **not** included in this return value. Your PD controller in Lab 11 will compute heading error separately when computing the derivative term.
 {: .post-it }
