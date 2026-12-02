@@ -66,7 +66,7 @@ The control vectors returned by `get_control` contain both velocity and steering
 
 ## Q1: Reference State Selection
 
-**Requirement:** Implement the `BaseController.get_reference_index` method in `src/control/controller.py` (marked `# BEGIN QUESTION 1.1` in the starter code) to select a reference state from the path that is about `distance_lookahead` from the current robot state.
+**Requirement:** Implement the `BaseController.get_reference_index` method in `src/control/controller.py` (marked `# BEGIN Lab 10, Q1` in the starter code) to select a reference state from the path that is about `distance_lookahead` from the current robot state.
 
 This reference state will be used as the target state for your controller. To avoid selecting a reference state that would take the robot backwards, you should first compute the closest waypoint on the path and only consider states on the path that come after this closest waypoint.
 
@@ -92,7 +92,7 @@ Your code should pass all test cases starting with `test_get_reference_index` (`
 
 ## Q2: Error Computation
 
-**Requirement:** Implement the `compute_position_in_frame` function in `src/control/controller.py` (marked `# BEGIN QUESTION 1.2` in the starter code).
+**Requirement:** Implement the `compute_position_in_frame` function in `src/control/controller.py` (marked `# BEGIN Lab 10, Q2` in the starter code).
 
 You may find the lecture slides or the following derivation useful. This function will be used by your PD (PID) controller (`PIDController.get_error` in `src/control/pid.py` is already implemented to call `compute_position_in_frame(pose, reference_xytv[:3])`): the PID error is the current robot position $(x, y)$ expressed in the coordinate frame defined by the reference state $(x_{\text{ref}}, y_{\text{ref}}, \theta_{\text{ref}})$. Expressing the robot's position in this reference frame decomposes the 2D position error into the **along-track error** $e_{\text{at}}$ and the **cross-track error** $e_{\text{ct}}$, returned as a two-element NumPy array $[e_x, e_y]$.
 
