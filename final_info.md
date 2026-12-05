@@ -23,9 +23,9 @@ The Final Exam will be held in-class on **Wednesday, December 16th** from **5:00
 
 ## Conflicts and Accommodations
 
-If you have a conflict with the exam time, you need to let me know **ASAP**. Technically attendance at every class session (including the final) is required: but I will do my best to sort things.
+You **must** take the Final Exam. Failure to take the final will result in either a zero or an incomplete grade in CS 6983, depending on circumstance. If you have a conflict with the exam time, you need to let me know **ASAP**.
 
-If you require an accommodation during the exam, please reach out to me directly via my Northeastern email ([s.niyaz@northeastern.edu](mailto:s.niyaz@northeastern.edu)).
+If you require an accommodation during the exam, please let me know **ASAP** by reaching out to me directly via my Northeastern email ([s.niyaz@northeastern.edu](mailto:s.niyaz@northeastern.edu)).
 
 ## Exam Material
 
