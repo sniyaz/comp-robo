@@ -7,4 +7,4 @@ Dec 15
 
 Dec 16
 : **FINAL EXAM**{: .label .label-yellow }
-    : [info]()
+    : [info](./final_info)
