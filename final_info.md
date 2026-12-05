@@ -22,10 +22,13 @@ The Final Exam will be held in-class on **Wednesday, December 16th** from **5:00
 5. You **are** allowed to ask me clarifying questions during the exam, but I will not always answer if the question is already answered in the directions (or would give part of the answer away). This is not to be rude, but to be fair to all students. If you ask a _truly excessive_ number of questions (to the point where me walking over and talking to you is disrupting the other students), I will politely ask you to stop.
 
 ## Conflicts and Accommodations
+{: style="color: #dc2626;" }
 
 You **must** take the Final Exam. Failure to take the final will result in either a zero or an incomplete grade in CS 6983, depending on circumstance. If you have a conflict with the exam time, you need to let me know **ASAP**.
+{: style="color: #dc2626;" }
 
 If you require an accommodation during the exam, please let me know **ASAP** by reaching out to me directly via my Northeastern email ([s.niyaz@northeastern.edu](mailto:s.niyaz@northeastern.edu)).
+{: style="color: #dc2626;" }
 
 ## Exam Material
 
