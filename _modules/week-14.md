@@ -7,5 +7,5 @@ Dec 8
 
 Dec 9
 : **Control II**
-  : [slides](#)
+  : [slides](https://northeastern-my.sharepoint.com/:b:/r/personal/s_niyaz_northeastern_edu/Documents/%5BFA26%5D%20CS%206983%20Materials/%5BFA26%5D%20Lecture%20Materials/%5BFA26%5D%20Lecture%20Slides/comp-robo-lecture-11.pdf?d=w1fee2e4cd0d6454daaaee721ef56fb3f&csf=1&web=1&e=VVFKeQ)
 : **Lab 11**{: .label .label-purple } [Control II](./lab11)
