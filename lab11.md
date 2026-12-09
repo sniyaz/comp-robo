@@ -22,7 +22,7 @@ nav_exclude: true
 
 Welcome to Lab 11, the **final lab** of CS 6983! In Lab 10, you built the shared control loop foundations: reference state selection (`BaseController.get_reference_index`) and Frenet-frame error computation (`compute_position_in_frame`).
 
-In this lab, you will complete the control stack by implementing a **PD (PID) feedback controller**, visualizing how your MuSHR car tracks reference paths in RViz and PlotJuggler, and tuning the controller gains $K_p$ and $K_d$ to achieve accurate path tracking.
+In this lab, you will complete the control stack by implementing a **PD (PID) feedback controller**, visualizing how your MuSHR car tracks reference paths in RViz, and tuning the controller gains $K_p$ and $K_d$ to achieve accurate path tracking.
 
 As a reminder, Labs 10 and 11 share the common architecture described in the [Lab 10 Code Overview]({{ site.baseurl }}/lab10#code-overview).
 
@@ -83,7 +83,7 @@ The PD controller is governed by the gains $K_p$ and $K_d$. We have provided som
 
 [This Wikipedia article](https://en.wikipedia.org/wiki/PID_controller#Manual_tuning) describes a principled approach to finding robust PID gains[^1]. You may also find [this blog post](https://www.a1k0n.net/2018/11/13/fast-line-following.html) useful: the notation is somewhat different, but it describes several tracking controllers and lets you use sliders to build intuition for how each gain affects the controller.
 
-### Controller Visualization Tools
+### Controller Visualization
 
 To evaluate and visualize your controller with reference paths, you will launch the simulator and controller across a few terminals.
 
@@ -111,20 +111,6 @@ In the RViz window, you should see a visualization of the reference path you sel
 
 ![Figure 1: The MuSHR car tracking the default wave path with the staff PD controller.]({{ site.baseurl }}/assets/lab11-assets/pid_wave.png)
 
-While tuning your controller, it can also be helpful to see a plot of its output over time. We have included a configuration for [PlotJuggler](https://github.com/facontidavide/PlotJuggler), a time series visualization tool that lets you see the error and controls calculated by the controller in real time. Run the following command to start it:
-```bash
-$ roslaunch control plotjuggler.launch
-```
-
-When PlotJuggler starts up, you will have to answer two questions fairly quickly so that it starts while the path is still being tracked. Click yes when it asks "Start the previously used streaming plugin? ROS Topic Subscriber" and select all the ROS topics that it asks about (`Ctrl-A`). If you see a warning about "Can't find one or more curves.", just close PlotJuggler and start again. Once PlotJuggler has been completely initialized, you can issue more paths and see the plots in real time! When a path is complete, press the pause button on the left. You might see something similar to the figure below. (To see the full path, you may want to increase the default value of "Buffer" to 30 in PlotJuggler.)
-
-![Figure 2: The MuSHR car tracking the default saw path, as seen through PlotJuggler.]({{ site.baseurl }}/assets/lab11-assets/plotjuggler_pid_saw.png)
-
-If PlotJuggler is not already installed on your virtual machine, you can install it with:
-```bash
-$ sudo apt install ros-noetic-plotjuggler-ros
-```
-
 ### Evaluating Tracking Performance
 
 After tuning your gains $K_p$ and $K_d$ in `control/config/parameters.yaml`, evaluate your implementation on the reference paths (`line`, `left_turn`, `right_turn`, `circle`, and `wave`) with the following test. Your tuned controller is expected to track each path within a specified error threshold:
@@ -144,11 +130,11 @@ Create a **new file** `control/writeup/lab11.md`. **List the names and Northeast
 1. **Effect of $K_p$:** What tradeoffs did varying the $K_p$ gain have on your PD controller's performance?
 2. **Tuning Process & Final Gains:** Describe the tuning process for your PD controller and justify your final gains $K_p, K_d$ (saved in `control/config/parameters.yaml`).
 
-Please also include controller plots for three reference paths (`circle`, `left-turn`, and `wave`) in the `control/writeup/` directory (you may submit **either an image of PlotJuggler or a screenshot of RViz** after each path has completed):
+Please also include RViz screenshots for three reference paths (`circle`, `left-turn`, and `wave`) in the `control/writeup/` directory after each path has completed:
 
-3. `pid_circle.png`: Controller plot for the `circle` reference path.
-4. `pid_left.png`: Controller plot for the `left-turn` reference path.
-5. `pid_wave.png`: Controller plot for the `wave` reference path.
+3. `pid_circle.png`: RViz screenshot for the `circle` reference path.
+4. `pid_left.png`: RViz screenshot for the `left-turn` reference path.
+5. `pid_wave.png`: RViz screenshot for the `wave` reference path.
 
 ---
 
@@ -159,13 +145,13 @@ Please also include controller plots for three reference paths (`circle`, `left-
 *   **Q1 (Unit Tests):** 40 points if `python3 $(rospack find control)/test/pid.py` passes (10 points per test, 4 tests, all or nothing per test).
 *   **Q2 (Tracking Performance Test):** 30 points if `rostest control controller_performance.test type:=pid` passes (6 points per path test, 5 tests, all or nothing per test).
 *   **Write-Up (Questions & Analysis):** 15 points (5 points for $K_p$ tradeoffs, 10 points for your tuning process and justification of final gains).
-*   **Write-Up (Plots):** 15 points (5 points per plot: `pid_circle.png`, `pid_left.png`, and `pid_wave.png`).
+*   **Write-Up (RViz Screenshots):** 15 points (5 points per screenshot: `pid_circle.png`, `pid_left.png`, and `pid_wave.png`).
 
 ---
 
 ## 🚀 Submission
 
-When you are finished with the lab, **make sure** to commit all your changes (including your tuned `control/config/parameters.yaml`, your code in `control/src/control/pid.py`, and your write-up and plots in `control/writeup/`) and push them to your private GitHub repository.
+When you are finished with the lab, **make sure** to commit all your changes (including your tuned `control/config/parameters.yaml`, your code in `control/src/control/pid.py`, and your write-up and screenshots in `control/writeup/`) and push them to your private GitHub repository.
 
 Use the Git tag `submit-lab11` to signal completion:
 
