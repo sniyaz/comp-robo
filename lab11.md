@@ -52,7 +52,7 @@ $$
 
 where $K_p$, $K_i$, and $K_d$ are all non-negative coefficients for the proportional, integral, and derivative terms of the error $e(t)$ at time $t$. In this lab, we will implement a **PD controller**, which drops the integral term ($K_i = 0$).
 
-**Requirement:** Implement the PD control law in `PIDController.get_control` (`src/control/pid.py`, marked `# BEGIN QUESTION 2.1` in the starter code) for $e(t) = e_{\text{ct}}$.
+**Requirement:** Implement the PD control law in `PIDController.get_control` (`src/control/pid.py`, marked `# BEGIN Lab 11, Q1` in the starter code) for $e(t) = e_{\text{ct}}$.
 
 *   The `error` argument is the result of `get_error` (which calls your `compute_position_in_frame` from Lab 10): a two-element NumPy array $[e_{\text{at}}, e_{\text{ct}}]$.
 *   The returned control should be a two-element NumPy array $[v, \delta]$, where $v$ is copied directly from the reference velocity and $\delta$ is the steering angle computed by the PD control law.
