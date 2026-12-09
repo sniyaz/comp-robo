@@ -107,6 +107,11 @@ Finally, in a fourth terminal, send a reference path to the controller. The avai
 $ rosrun control path_sender line
 ```
 
+> ### 🛑 RESTART THE CONTROLLER NODE AFTER CHANGING GAINS 🛑
+>
+> Every time you edit `control/config/parameters.yaml`, you **must** kill the controller node (`Ctrl+C` in the terminal running `roslaunch control controller.launch type:=pid`) and restart it. Otherwise, it will not pick up your new $K_p$ and $K_d$ parameters! (You do not need to restart the simulator or RViz.)
+{: .post-it }
+
 In the RViz window, you should see a visualization of the reference path you selected, as well as how the MuSHR car moves according to your PD controller. Here is a snapshot of the staff solution PD controller tracking the default `wave` path. To test the robustness of your controller, you can also vary the parameters of the paths and the initial state of the car (learn more about the path parameterizations by running `path_sender` with the `-h` flag).
 
 ![Figure 1: The MuSHR car tracking the default wave path with the staff PD controller.]({{ site.baseurl }}/assets/lab11-assets/pid_wave.png)
